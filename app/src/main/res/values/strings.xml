@@ -1,0 +1,104 @@
+<resources>
+    <string name="app_name">Midterm Prep App</string>
+    <string name="lecture_title">Lecture %1$d: %2$s</string>
+
+    <!--
+        ===================================================================
+        Lecture 1: Android Platform Components & Application Building Blocks
+        ===================================================================
+    -->
+    <string-array name="lecture_1_topics">
+        <item><![CDATA[Android Architecture Stack|Android is built in layers: 1. **Linux Kernel** (Hardware abstraction, drivers). 2. **Libraries** (SQLite, WebKit, OpenGL) & **ART**. 3. **Application Framework** (APIs like Activity Manager, Views System, Resource Manager). 4. **Applications** (User apps like this one).]]></item>
+        <item><![CDATA[Android Runtime (ART)|**Core Function:** Executes the applications bytecode (in .dex files). ART performs **Ahead-Of-Time (AOT)** compilation when the app is installed, converting DEX bytecode into native machine code. This results in faster runtime execution and better battery life compared to the older Dalvik VM.]]></item>
+        <item>Activity (The Screen UI)|A single screen with a user interface. It manages user interaction, handles the screen lifecycle, and acts as the entry point for what the user sees. An app usually consists of multiple activities (e.g., Main Menu -> Settings -> About Page).</item>
+        <item><![CDATA[Service (The Background Worker)|Runs long-running operations in the background **without a UI**. Services continue running even if the user navigates away from the app. **Examples:** Playing music, fetching data from the network, or monitoring sensor readings. They do *not* run on the main UI thread by default.]]></item>
+        <item><![CDATA[Broadcast Receiver (The Listener)|A component that listens and responds to system-wide or app-specific broadcast **Intents**. **Examples:** Responding to a low-battery warning, an incoming text message, or a change in network connectivity. They often execute quickly to start a Service or display a Notification.]]></item>
+        <item><![CDATA[Content Provider (The Data Manager)|Manages access to a structured set of data. It provides a standard, secured interface for apps to share data with other applications. **Example:** The systems Contacts Content Provider allows other apps (with permission) to read or modify contact information.]]></item>
+    </string-array>
+
+    <!--
+        ===================================================================
+        Lecture 2: Installation Process & Dependencies Setup
+        ===================================================================
+    -->
+    <string-array name="lecture_2_topics">
+        <item>Java Development Kit (JDK)|**Crucial Prerequisite.** The JDK provides the Java compiler (`javac`) and the tools necessary to develop Java applications, which Android is built upon. It must be installed and properly configured (e.g., PATH environment variable set) before running Android Studio.</item>
+        <item>Android Studio (IDE + SDK)|The official Integrated Development Environment for Android, based on IntelliJ IDEA. It bundles the **Android SDK** (Software Development Kit) and all necessary development tools, editors, and debugging tools (like Logcat).</item>
+        <item>SDK Manager|Accessed within Android Studio. Used to manage and install different **SDK Platforms** (specific Android versions, e.g., API 34) and **SDK Tools** (like the Android Debug Bridge (ADB), build tools, and platform tools).</item>
+        <item>AVD Manager (Emulator Setup)|The Android Virtual Device Manager. It allows you to create and configure virtual mobile devices (emulators) to test your application on different screen sizes, resolutions, and Android API levels without needing a physical phone.</item>
+        <item>Hardware Device Setup|To run on a physical device: 1. Go to **Settings > About Phone** and tap the **Build number** seven times to unlock Developer Options. 2. In Developer Options, enable **USB Debugging**. 3. On Windows, ensure you have the correct OEM **ADB USB drivers** installed.</item>
+        <item><![CDATA[Dependencies Setup (Gradle)|**Gradle** is the build system used by Android Studio. Dependencies (external libraries like AppCompat, Material Design, or external data fetching libraries) are declared in the module-level `build.gradle` file using the `implementation` keyword. **Example:** `implementation androidx.constraintlayout:constraintlayout:2.1.4`]]></item>
+    </string-array>
+
+    <!--
+        ===================================================================
+        Lecture 3: Project Structure Overview
+        ===================================================================
+    -->
+    <string-array name="lecture_3_topics">
+        <item><![CDATA[Source Code Folder (`java/`)|Contains all your primary application logic files (e.g., `MainActivity.java`, `BaseLectureActivity.java`, custom classes) organized by the applications package name (e.g., `com.example.midtermprapp`).]]></item>
+        <item><![CDATA[Manifests Folder (`manifests/`)|Contains the essential **`AndroidManifest.xml`** file.]]></item>
+        <item><![CDATA[Resources Folder (`res/`)|Contains all non-code assets. This includes UI layouts, images, string values, colors, styles, etc. **The Android compiler automatically generates the `R.java` class** to map these resources to integer IDs for programmatic access.]]></item>
+        <item><![CDATA[AndroidManifest.xml|The "ID card" for your app. It declares: 1. All **app components** (Activities, Services, etc.). 2. Required **user permissions** (e.g., `INTERNET`, `CAMERA`). 3. Minimum API level (`minSdkVersion`). 4. The main entry point for the application launch (`<action android:name="android.intent.action.MAIN" />`).]]></item>
+        <item><![CDATA[Key Resource Types (`res/` sub-folders)|**`layout/`** (XML UI structures). **`values/`** (XML for strings, colors, styles, dimensions, arrays). **`drawable/`** (Images, vector XML, and shape definitions). **`menu/`** (XML for Action Bar or Context Menus).]]></item>
+        <item>Gradle Build System|Automates the build process (compiling, packaging resources, creating APK). The module-level `build.gradle` is used for configuring the build process, including applying plugins and declaring app-specific properties (like `minSdkVersion`, `targetSdkVersion`).</item>
+    </string-array>
+
+    <!--
+        ===================================================================
+        Lecture 4: Default and Alternate Resources
+        ===================================================================
+    -->
+    <string-array name="lecture_4_topics">
+        <item><![CDATA[Externalization Principle|**Mandatory Practice.** You **MUST** separate all static content (text, images, dimensions) from your Java code and XML layouts. This is done by placing them in the `res/` folder. **Benefit:** Easier maintenance, easier localization (language support), and support for alternative configurations.]]></item>
+        <item>Default Resources|Resources stored in the standard directories (e.g., `res/layout/`, `res/values/`). These are used as the fallback when no specific alternative resource is available for the current device configuration.</item>
+        <item><![CDATA[Alternative Resources|Resources designed for a specific configuration. The system picks the best match. **Examples:** 1. **Localization:** `res/values-fr/` (French strings). 2. **Screen Orientation:** `res/layout-land/` (Layout used when the device is in landscape). 3. **Screen Size:** `res/layout-large/` (Layout for large tablets).]]></item>
+        <item><![CDATA[Density Qualifiers|Used specifically for **drawable** resources to ensure images render correctly across devices with different pixel densities. **Qualifiers:** `ldpi`, `mdpi`, `hdpi`, `xhdpi`, `xxhdpi`, `xxxhdpi`. Providing images for all densities prevents blurry scaling or excessive memory use.]]></item>
+        <item><![CDATA[Accessing Resources in XML|Use the `@` symbol followed by the resource type and name. **Example:** `<TextView android:text="@string/hello_message" android:background="@drawable/button_bg" />`]]></item>
+        <item><![CDATA[Accessing Resources in Java|Use the static **`R` class** generated by the build system. **Example:** `String appName = getString(R.string.app_name);` or `String[] data = getResources().getStringArray(R.array.lecture_1_topics);`]]></item>
+    </string-array>
+
+    <!--
+        ===================================================================
+        Lecture 5: Layouts (Design and Usage)
+        ===================================================================
+    -->
+    <string-array name="lecture_5_topics">
+        <item><![CDATA[View vs. ViewGroup|**View:** An object that occupies a rectangular area on the screen and is responsible for drawing and event handling (e.g., Button, TextView, ImageView). **ViewGroup:** A special type of View that acts as an invisible container, organizing the layout and holding other Views/ViewGroups. The UI is a tree-like hierarchy of these two.]]></item>
+        <item><![CDATA[LinearLayout|Arranges child Views in a single row or column. **Key Attribute:** `android:orientation` must be set to either `horizontal` or `vertical`. **Example:** Using `vertical` for a list of settings options stacked one on top of the other.]]></item>
+        <item><![CDATA[RelativeLayout|Positions child Views based on relationships to each other or to the parent container. **Key Attributes:** `android:layout_below="@id/other_view"`, `android:layout_centerHorizontal="true"`, `android:layout_alignBaseline="@id/another_view"`. Good for complex, flat layouts that avoid deep nesting.]]></item>
+        <item><![CDATA[FrameLayout|The simplest ViewGroup. Designed to hold only a single child, which usually fills the FrameLayout. If multiple children are added, they are stacked on top of each other (like z-indexing). **Primary Use Case:** Displaying a single Fragment or an overlay (like a loading spinner).]]></item>
+        <item><![CDATA[Layout Parameters (Width/Height)|**`match_parent` (or `fill_parent`):** The View will expand to fill the available space of its parent. **`wrap_content`:** The View will shrink to be just large enough to enclose its content. **`dp` (Density-independent pixels):** Use for fixed dimensions to ensure consistent size across screens.]]></item>
+        <item><![CDATA[Layout Weight (`android:layout_weight`)|Only applicable within a **LinearLayout**. It controls how leftover space is distributed among children. **Example:** If three items have weights 1, 1, and 2, they will take 25%, 25%, and 50% of the *remaining* space, respectively. Useful for dividing screen space dynamically.]]></item>
+    </string-array>
+
+    <!--
+        ===================================================================
+        Lecture 6: Input Controls & Events (Exclusions Applied)
+        ===================================================================
+    -->
+    <string-array name="lecture_6_topics">
+        <item><![CDATA[Button Click Event (XML Method)|The easiest way to handle a simple click. Add the `android:onClick` attribute to the Button XML element, pointing it to a method name in the hosting Activity. **Required Java Signature:** `public void methodName(View v)`.]]></item>
+        <item>Button Click Event (Programmatic Method)|Get a reference to the Button in Java using `findViewById(R.id.button_id)`. Then, call `button.setOnClickListener(new View.OnClickListener() {...})` to define the action. This is the standard practice.</item>
+        <item><![CDATA[EditText (Input Fields)|Used for text input. **Important Attributes:** `android:hint` (gray placeholder text), `android:inputType` (defines the keyboard type, e.g., `number`, `textEmailAddress`, `textPassword`). Exclusions: You only need to know basic use, not complex adapters/lists.]]></item>
+        <item>CheckBox|A two-state toggle (checked or unchecked) for allowing multiple selections. **Event Handling:** Use `setOnCheckedChangeListener` to detect state changes. `isChecked()` method can be used to check its current state.</item>
+        <item><![CDATA[RadioGroup and RadioButton|**RadioButton:** An option in a mutually exclusive group (only one can be selected). **RadioGroup:** The mandatory container that manages a set of RadioButtons to enforce the single-selection rule. **Event Handling:** Monitor the **RadioGroup** for changes using `setOnCheckedChangeListener`.]]></item>
+        <item><![CDATA[SeekBar|A horizontal slider control that allows the user to select a value within a specific range. **Event Listener:** `OnSeekBarChangeListener` provides three callbacks: `onProgressChanged()`, `onStartTrackingTouch()`, and `onStopTrackingTouch()` (useful for displaying the final selected value).]]></item>
+    </string-array>
+
+    <!--
+        ===================================================================
+        Lecture 7: Activity Lifecycle, Callbacks, and Intents
+        ===================================================================
+    -->
+    <string-array name="lecture_7_topics">
+        <item><![CDATA[Activity Lifecycle States|The process of an Activitys existence: **Created** (`onCreate`), **Started** (`onStart`), **Resumed** (`onResume` - in foreground, user can interact), **Paused** (`onPause` - partially hidden, e.g., dialog open), **Stopped** (`onStop` - completely hidden/in background), **Destroyed** (`onDestroy` - removed from memory).]]></item>
+        <item><![CDATA[onPause() vs. onStop()|**`onPause()`:** Called when the activity is still partially visible (e.g., a semi-transparent dialog or another activity is covering part of the screen). **Should be fast**; save temporary state here. **`onStop()`:** Called when the activity is no longer visible to the user (e.g., moving to a new activity or pressing Home). Release resources that arent needed when hidden (like location updates).]]></item>
+        <item><![CDATA[onCreate(Bundle) Role|The core setup method. It is called **only once** when the activity is first created. **Key tasks:** 1. Call `super.onCreate()`. 2. Set the UI layout: `setContentView(R.layout.activity_main)`. 3. Initialize views and retrieve saved state from the `Bundle` (if one exists).]]></item>
+        <item>Data Persistence (State Saving)|Use `onSaveInstanceState(Bundle outState)` to save small, dynamic UI state (e.g., the score, text input) just before the activity is killed by the system (e.g., screen rotation). The data is stored in a `Bundle` and passed back to `onCreate` or `onRestoreInstanceState`.</item>
+        <item><![CDATA[Explicit Intents|Used to launch a **known, specific component** within your own application. **Example:** `Intent i = new Intent(this, DetailActivity.class); startActivity(i);` (Starting the Lecture 5 screen from the Main Menu is an Explicit Intent).]]></item>
+        <item><![CDATA[Implicit Intents|Used to request a **general action** (e.g., view a webpage, send an email). The Android system searches all installed apps for a component (Activity/Service/Receiver) that can handle the action. **Example (Web View):** `Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("http://www.google.com")); startActivity(i);`]]></item>
+        <item><![CDATA[Implicit Intents (SMS/Email Examples)|**SMS Example:** Use `Intent.ACTION_VIEW` and `smsIntent.setType("vnd.android-dir/mms-sms")`. **Email Example:** Use `Intent.ACTION_SEND` and `emailIntent.setType("plain/text")`. Use `Intent.createChooser()` to let the user select the handling app (Gmail, Outlook, etc.).]]></item>
+    </string-array>
+
+</resources>

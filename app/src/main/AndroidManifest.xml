@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.midtermprepapp">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MidtermPrepApp">
+
+        <!-- Main Activity: Lists all lectures -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Lecture Activities (Declared as required) -->
+        <activity android:name=".Lecture1Activity" android:label="Lecture 1: Components" />
+        <activity android:name=".Lecture2Activity" android:label="Lecture 2: Environment" />
+        <activity android:name=".Lecture3Activity" android:label="Lecture 3: Project Structure" />
+        <activity android:name=".Lecture4Activity" android:label="Lecture 4: Resources" />
+        <activity android:name=".Lecture5Activity" android:label="Lecture 5: Layouts" />
+        <activity android:name=".Lecture6Activity" android:label="Lecture 6: Input Controls" />
+        <activity android:name=".Lecture7Activity" android:label="Lecture 7: Activities &amp; Intents" />
+
+    </application>
+</manifest>

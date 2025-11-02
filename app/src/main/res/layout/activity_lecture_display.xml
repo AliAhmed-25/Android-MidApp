@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".Lecture1Activity">
+    <!-- The tools:context is placeholder, each activity will use this layout -->
+
+    <LinearLayout
+        android:id="@+id/topics_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Topic views will be added dynamically here -->
+        <TextView
+            android:id="@+id/lecture_title_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:paddingBottom="16dp"
+            android:textColor="@color/black"
+            android:text="Lecture Title Placeholder"/>
+
+    </LinearLayout>
+</ScrollView>
